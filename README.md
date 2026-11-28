@@ -1,16 +1,124 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# AguaFix - Frontend
 
-Currently, two official plugins are available:
+Aplicación web para el registro y seguimiento de reportes relacionados con problemas de agua. Permite a los usuarios crear una cuenta, iniciar sesión, registrar incidencias con fotografías y consultar los reportes enviados.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologías utilizadas
 
-## React Compiler
+- React
+- Vite
+- JavaScript
+- CSS
+- Lucide React
+- API REST
+- JSON Web Token (JWT)
+- Amazon S3 para almacenamiento de fotografías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Autenticación mediante JWT.
+- Persistencia de sesión utilizando localStorage.
+- Creación de reportes de incidencias.
+- Captura de dirección, descripción, nivel de severidad y teléfono.
+- Carga de fotografías.
+- Vista previa de imágenes antes de enviar.
+- Consulta de reportes registrados.
+- Visualización de fotografías almacenadas mediante URLs de Amazon S3.
+- Indicadores de reportes por nivel de severidad.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Conexión con la API
+
+La aplicación consume la siguiente API:
+
+`http://aguafix-512.ddnsking.com`
+
+Endpoints utilizados:
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/` | Verificar el estado de la API |
+| POST | `/api/auth/register` | Registrar usuarios |
+| POST | `/api/auth/login` | Iniciar sesión |
+| POST | `/api/reports` | Crear reportes |
+| GET | `/api/reports` | Consultar reportes |
+
+Las solicitudes protegidas utilizan un token JWT mediante el encabezado Authorization.
+
+## Instalación y ejecución
+
+### Requisitos
+
+- Node.js
+- npm
+- Git
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/issababas/AguaFix-Frontend.git
+```
+
+### 2. Entrar al proyecto
+
+```bash
+cd AguaFix-Frontend
+```
+
+### 3. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 4. Ejecutar en desarrollo
+
+```bash
+npm run dev
+```
+
+Vite mostrará la dirección local para abrir la aplicación en el navegador.
+
+### 5. Generar compilación de producción
+
+```bash
+npm run build
+```
+
+## Estructura del proyecto
+
+```text
+AGUAFIX_FRONT/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   │   ├── Auth.jsx
+│   │   ├── Reports.jsx
+│   │   └── Reports.css
+│   ├── services/
+│   │   └── api.js
+│   ├── App.jsx
+│   ├── App.css
+│   └── index.css
+├── index.html
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Almacenamiento y seguridad
+
+- La autenticación utiliza tokens JWT proporcionados por la API.
+- Las fotografías de los reportes se envían mediante `FormData`.
+- Las imágenes se almacenan en Amazon S3 a través del backend.
+- El token de autenticación se conserva en el almacenamiento local del navegador.
+- No se deben subir contraseñas, credenciales privadas ni archivos `.env` con secretos al repositorio.
+
+## Estado del proyecto
+
+El frontend se encuentra integrado con la API y se han probado los flujos de registro, inicio de sesión, creación de reportes y consulta de reportes con sus fotografías.
+
+La recepción del correo automático de notificación queda pendiente de confirmación por parte del equipo responsable del backend.
